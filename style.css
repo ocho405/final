@@ -1,0 +1,136 @@
+/*= 
+   BASE STYLES (Your existing colors & font=*/
+
+body {
+    background-color: hsl(220, 50%, 12%); /* Your dark blue-gray background */
+    color: hsl(0, 0%, 92%);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    margin: 0 20px;
+    padding: 20px;
+}
+
+/* =
+   HERO SECTION LAYOUT (Desktop)
+=*/
+
+.hero {
+    display: flex;
+    justify-content: center; /* Center name horizontally */
+    align-items: center;     /* Center vertically */
+    position: relative;
+    height: 220px;
+    margin-bottom: 40px;
+}
+
+/* Profile picture top left */
+.profile-pic {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 50%; /* Makes image perfectly round */
+}
+
+/* Contact info top right */
+.contact-info {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    text-align: right;
+}
+
+/* =========================
+   SECTION SPACING
+========================= */
+
+section {
+    margin-bottom: 40px;
+}
+
+/* =========================
+   PROJECT LAYOUT
+========================= */
+
+.project {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+/* =========================
+   FORM LAYOUT
+========================= */
+
+form {
+    display: flex;
+    flex-direction: column;
+    max-width: 450px;
+    gap: 12px;
+}
+
+input, textarea {
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid hsl(200, 80%, 60%);
+    font-family: inherit;
+}
+
+/* =========================
+   RESPONSIVE MOBILE LAYOUT
+========================= */
+
+@media (max-width: 600px) {
+    /* Hero section stacks vertically on small screens */
+    .hero {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: static; /* Remove absolute positioning for stacking */
+        height: auto;
+        padding: 20px 0;
+    }
+
+    /* Profile pic smaller and centered */
+    .profile-pic {
+        position: static;
+        width: 120px;
+        height: 120px;
+        margin-bottom: 15px;
+    }
+
+    /* Name centered with spacing */
+    .hero h1 {
+        margin: 0 0 15px 0;
+    }
+
+    /* Contact info centered below name */
+    .contact-info {
+        position: static;
+        text-align: center;
+        margin-bottom: 15px;
+    }
+
+    /* Projects stack vertically */
+    .project {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* Project images smaller and spaced */
+    .project img {
+        margin-bottom: 10px;
+        width: 80%;
+        max-width: 250px;
+        height: auto;
+    }
+
+    /* Form full width with padding */
+    form {
+        max-width: 100%;
+        padding: 0 10px;
+    }
+}
